@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Nexus Connecté : Portail d'Intention</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #0d1a26; color: #e0f7fa; padding: 20px; }
+        .container { max-width: 600px; margin: 50px auto; background-color: #1a2a3a; padding: 30px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5); }
+        h1 { color: #80deea; text-align: center; margin-bottom: 25px; }
+        label { display: block; margin-top: 15px; margin-bottom: 5px; font-weight: bold; color: #b2ebf2; }
+        input[type="text"], input[type="email"], select, textarea {
+            width: 100%; padding: 12px; margin-bottom: 20px; border: 1px solid #37474f; border-radius: 8px;
+            box-sizing: border-box; background-color: #263238; color: #e0f7fa;
+        }
+        .dynamic-fields { border: 1px dashed #4db6ac; padding: 20px; border-radius: 8px; margin-top: 20px; }
+        .hidden { display: none; }
+        button {
+            background-color: #00bcd4; color: white; padding: 15px 25px; border: none; border-radius: 8px;
+            cursor: pointer; font-size: 1.1em; transition: background-color 0.3s ease; width: 100%;
+            margin-top: 20px;
+        }
+        button:hover { background-color: #0097a7; }
+        .info-box { background-color: #004d40; color: #e0f7fa; padding: 15px; border-radius: 8px; margin-top: 25px; text-align: center; }
+        @media (max-width: 768px) {
+            .container { margin: 20px; padding: 20px; }
+            button { font-size: 1em; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>🚪 Portail d'Intention : Le Nexus Connecté</h1>
+        <p style="text-align: center; color: #80cbc4;">Sélectionne ta Mission pour interagir avec le Nexus. L'Année du Cycle Actuel est <strong>2025</strong>.</p>
+
+        <!-- ENVOI VERS code1.html -->
+        <form id="interactionForm" method="GET" action="code1.html">
+
+            <label for="mission">Sélection de la Voie 🛣️ (Mission)</label>
+            <select id="mission" name="mission" required onchange="updateFormFields()">
+                <option value="">-- Choisir ta Mission --</option>
+                <option value="contact">Établir le Contact 📞</option>
+                <option value="don">Offrir un Don 💰 (Ressources/Argent)</option>
+                <option value="benevole">Rejoindre la Guilde des Bénévoles 🛡️</option>
+                <option value="info">Demander des Informations ❓</option>
+            </select>
+
+            <label for="pseudo">Nom/Pseudo d'Utilisateur (Optionnel)</label>
+            <input type="text" id="pseudo" name="pseudo" placeholder="Ex: Axolotl">
+            
+            <label for="email">Canal Crypté 🔐 (E-mail)</label>
+            <input type="email" id="email" name="email" required placeholder="ton.email@nexus.org">
+
+            <div id="dynamicFields" class="dynamic-fields hidden">
+                <p style="color: #4db6ac; font-style: italic;">Adaptation des Outils 🛠️ pour la Mission sélectionnée...</p>
+                
+                <div id="fieldsDon" class="hidden">
+                    <label for="montant">Montant de Contribution 💲</label>
+                    <input type="number" id="montant" name="montant" min="1" placeholder="Ex: 50">
+                    
+                    <label for="recurrence">Récurrence du Soutien 🔄</label>
+                    <select id="recurrence" name="recurrence">
+                        <option value="unique">Don Unique</option>
+                        <option value="mensuel">Soutien Mensuel (Récurrent)</option>
+                    </select>
+                </div>
+                
+                <div id="fieldsBenevole" class="hidden">
+                    <label for="competence">Compétences ⚔️ (Lien avec l'Éthique IA 2025)</label>
+                    <select id="competence" name="competence">
+                        <option value="">-- Choisir --</option>
+                        <option value="dev_fullstack">Développement Full Stack</option>
+                        <option value="ux_ui">UX/UI Design</option>
+                        <option value="ethique_ia">Gardien de l'Éthique IA</option>
+                        <option value="communication">Maître des Communications</option>
+                    </select>
+                    <label for="motivation">Motivation pour la Guilde</label>
+                    <textarea id="motivation" name="motivation" rows="3" placeholder="Pourquoi rejoindre la quête 2025 ?"></textarea>
+                </div>
+
+                <div id="fieldsContactInfo" class="hidden">
+                     <label for="objet">Objet du Message</label>
+                     <input type="text" id="objet" name="objet" placeholder="Ex: Partenariat pour la Nuit de l'Info">
+
+                     <label for="message">Canal de Message 💬</label>
+                     <textarea id="message" name="message" rows="4" placeholder="Tapez votre message ici."></textarea>
+                </div>
+                
+            </div>
+
+            <button type="submit">Forger le Lien (Validation des Données ✅)</button>
+
+            <input type="text" name="hp_field" id="hp_field" style="display: none;" tabindex="-1">
+
+        </form>
+    </div>
+
+    <script>
+        function updateFormFields() {
+            const mission = document.getElementById('mission').value;
+            const dynamicFields = document.getElementById('dynamicFields');
+            const fieldsDon = document.getElementById('fieldsDon');
+            const fieldsBenevole = document.getElementById('fieldsBenevole');
+            const fieldsContactInfo = document.getElementById('fieldsContactInfo');
+
+            fieldsDon.classList.add('hidden');
+            fieldsBenevole.classList.add('hidden');
+            fieldsContactInfo.classList.add('hidden');
+            dynamicFields.classList.add('hidden');
+
+            if (mission) {
+                dynamicFields.classList.remove('hidden');
+            }
+
+            if (mission === 'don') {
+                fieldsDon.classList.remove('hidden');
+            } else if (mission === 'benevole') {
+                fieldsBenevole.classList.remove('hidden');
+            } else if (mission === 'contact' || mission === 'info') {
+                fieldsContactInfo.classList.remove('hidden');
+            }
+        }
+
+        // Pré-remplissage à partir des paramètres URL (permet "modifier")
+        function prefillFromParams() {
+            const params = new URLSearchParams(location.search);
+            if (!params.toString()) return;
+
+            const setIf = (id, val) => {
+                const el = document.getElementById(id);
+                if (el && val !== null) el.value = val;
+            };
+
+            setIf('mission', params.get('mission'));
+            setIf('pseudo', params.get('pseudo'));
+            setIf('email', params.get('email'));
+            setIf('montant', params.get('montant'));
+            setIf('recurrence', params.get('recurrence'));
+            setIf('competence', params.get('competence'));
+            setIf('objet', params.get('objet'));
+            setIf('message', params.get('message'));
+            setIf('motivation', params.get('motivation'));
+
+            // Affiche les champs dynamiques correspondant à la mission
+            updateFormFields();
+        }
+
+        // Validation conditionnelle avant soumission : on laisse le navigateur soumettre (GET vers code1.html)
+        document.getElementById('interactionForm').addEventListener('submit', function(event) {
+            const mission = document.getElementById('mission').value;
+
+            if (!mission) {
+                event.preventDefault();
+                alert("Veuillez choisir une Mission !");
+                return;
+            }
+
+            // required conditionnel (les éléments existent dans le DOM)
+            document.getElementById('montant').required = (mission === 'don');
+            document.getElementById('recurrence').required = (mission === 'don');
+            document.getElementById('competence').required = (mission === 'benevole');
+            document.getElementById('objet').required = (mission === 'contact' || mission === 'info');
+            document.getElementById('message').required = (mission === 'contact' || mission === 'info');
+
+            // honeypot anti-spam
+            if (document.getElementById('hp_field').value) {
+                event.preventDefault();
+                return;
+            }
+        });
+
+        // Initialisation
+        prefillFromParams();
+        updateFormFields();
+    </script>
+</body>
+</html>
